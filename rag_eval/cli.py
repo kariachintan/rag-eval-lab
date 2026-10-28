@@ -63,7 +63,7 @@ def main(argv: list[str] | None = None, out=None) -> int:
         if not hits:
             print("retrieved: nothing matched", file=out)
         for h in hits:
-            print(f"  {h.score:>7}  {h.chunk.id:<10} {h.chunk.text[:90]}", file=out)
+            print(f"  {h.score:>7}  {h.chunk.id:<10} {h.chunk.indexed[:90]}", file=out)
         try:
             ans = answerer.answer(args.question, hits)
         except ProviderError as exc:

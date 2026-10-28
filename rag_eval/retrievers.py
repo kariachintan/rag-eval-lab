@@ -44,7 +44,7 @@ class BM25:
     def __init__(self, chunks: list[Chunk], k1: float = 1.5, b: float = 0.75):
         self.chunks = chunks
         self.k1, self.b = k1, b
-        self.tf = [Counter(tokenize(c.text)) for c in chunks]
+        self.tf = [Counter(tokenize(c.indexed)) for c in chunks]
         self.len = [sum(t.values()) for t in self.tf]
         self.avg = (sum(self.len) / len(self.len)) if self.len else 0.0
         df: dict[str, int] = defaultdict(int)
@@ -74,7 +74,7 @@ class TfIdfCosine:
 
     def __init__(self, chunks: list[Chunk]):
         self.chunks = chunks
-        tfs = [Counter(tokenize(c.text)) for c in chunks]
+        tfs = [Counter(tokenize(c.indexed)) for c in chunks]
         df: dict[str, int] = defaultdict(int)
         for t in tfs:
             for term in t:
