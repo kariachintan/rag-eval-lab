@@ -1,0 +1,24 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -e ".[dev]"
+      - run: python -m pytest --cov=rag_eval --cov-report=term-missing
+      - name: Run the full evaluation matrix offline
+        run: rag-eval run --report reports/ci-report.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eval-report
+          path: reports/ci-report.md
