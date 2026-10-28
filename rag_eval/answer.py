@@ -39,7 +39,7 @@ class Answerer(Protocol):
 class ExtractiveAnswerer:
     """`threshold` = minimum fraction of question terms found in the chosen sentence."""
 
-    threshold: float = 0.5
+    threshold: float = 0.4
     name: str = "extractive"
 
     def answer(self, question: str, hits: list[Hit]) -> Answer:

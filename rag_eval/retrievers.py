@@ -22,8 +22,13 @@ STOP = {"the", "a", "an", "of", "to", "and", "or", "is", "are", "in", "on", "for
         "can", "how", "what", "does", "be", "by", "with", "at", "we", "your", "this", "that", "from", "not", "if", "as"}
 
 
+def stem(t: str) -> str:
+    """Very light stemming: plural -s only. Enough for desk/desks, not for return/returned."""
+    return t[:-1] if len(t) > 3 and t.endswith("s") and not t.endswith("ss") else t
+
+
 def tokenize(text: str) -> list[str]:
-    return [t for t in TOKEN_RE.findall(text.lower()) if t not in STOP]
+    return [stem(t) for t in TOKEN_RE.findall(text.lower()) if t not in STOP]
 
 
 @dataclass
