@@ -1,5 +1,5 @@
 {
- "note": "Questions with gold document ids and gold answer spans; u* questions are unanswerable from the corpus.",
+ "note": "Questions with gold document ids and gold answer spans. q* reuse corpus wording; h* are paraphrased with different vocabulary; u* are unanswerable from the corpus.",
  "questions": [
   {
    "id": "q01",
@@ -150,6 +150,66 @@
    "question": "When is my card charged for a backorder?",
    "gold_doc": "kb-20",
    "gold_answer": "when the item ships"
+  },
+  {
+   "id": "h01",
+   "question": "What is the cutoff time for same-day dispatch?",
+   "gold_doc": "kb-02",
+   "gold_answer": "2 PM"
+  },
+  {
+   "id": "h02",
+   "question": "Is there a fee for faster delivery?",
+   "gold_doc": "kb-02",
+   "gold_answer": "12 dollars"
+  },
+  {
+   "id": "h03",
+   "question": "My login is locked, how long until I can try again?",
+   "gold_doc": "kb-04",
+   "gold_answer": "15 minutes"
+  },
+  {
+   "id": "h04",
+   "question": "Can I pay with a check?",
+   "gold_doc": "kb-10",
+   "gold_answer": "cheques"
+  },
+  {
+   "id": "h05",
+   "question": "How many people are needed to put the desk together?",
+   "gold_doc": "kb-07",
+   "gold_answer": "two people"
+  },
+  {
+   "id": "h06",
+   "question": "Can I use a gift card together with my credit card?",
+   "gold_doc": "kb-10",
+   "gold_answer": "combined with another payment method"
+  },
+  {
+   "id": "h07",
+   "question": "What is the heaviest screen the arm will hold?",
+   "gold_doc": "kb-09",
+   "gold_answer": "9 kg"
+  },
+  {
+   "id": "h08",
+   "question": "Will you send a new part if my chair breaks under warranty?",
+   "gold_doc": "kb-06",
+   "gold_answer": "replacement parts"
+  },
+  {
+   "id": "h09",
+   "question": "Does deleting my account happen right away?",
+   "gold_doc": "kb-18",
+   "gold_answer": "30 days"
+  },
+  {
+   "id": "h10",
+   "question": "Is there a limit on how long a power strip can be in the tray?",
+   "gold_doc": "kb-16",
+   "gold_answer": "40 cm"
   },
   {
    "id": "u01",
