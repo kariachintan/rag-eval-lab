@@ -1,0 +1,185 @@
+{
+ "note": "Questions with gold document ids and gold answer spans; u* questions are unanswerable from the corpus.",
+ "questions": [
+  {
+   "id": "q01",
+   "question": "How long do I have to return an item?",
+   "gold_doc": "kb-01",
+   "gold_answer": "30 days"
+  },
+  {
+   "id": "q02",
+   "question": "Can I return a final sale clearance item?",
+   "gold_doc": "kb-01",
+   "gold_answer": "cannot be returned"
+  },
+  {
+   "id": "q03",
+   "question": "How much does express shipping cost?",
+   "gold_doc": "kb-02",
+   "gold_answer": "12 dollars"
+  },
+  {
+   "id": "q04",
+   "question": "Do you ship internationally?",
+   "gold_doc": "kb-02",
+   "gold_answer": "do not currently ship internationally"
+  },
+  {
+   "id": "q05",
+   "question": "Can I change the shipping address after ordering?",
+   "gold_doc": "kb-03",
+   "gold_answer": "cannot be changed"
+  },
+  {
+   "id": "q06",
+   "question": "How long is a password reset link valid?",
+   "gold_doc": "kb-04",
+   "gold_answer": "30 minutes"
+  },
+  {
+   "id": "q07",
+   "question": "Does two-factor authentication work over SMS?",
+   "gold_doc": "kb-04",
+   "gold_answer": "SMS codes are not supported"
+  },
+  {
+   "id": "q08",
+   "question": "How long is the warranty on the standing desk frame?",
+   "gold_doc": "kb-05",
+   "gold_answer": "7-year"
+  },
+  {
+   "id": "q09",
+   "question": "What is the desk weight capacity?",
+   "gold_doc": "kb-05",
+   "gold_answer": "125 kg"
+  },
+  {
+   "id": "q10",
+   "question": "Is chair fabric covered by the warranty?",
+   "gold_doc": "kb-06",
+   "gold_answer": "2 years"
+  },
+  {
+   "id": "q11",
+   "question": "What tool do I need to assemble the desk?",
+   "gold_doc": "kb-07",
+   "gold_answer": "hex key"
+  },
+  {
+   "id": "q12",
+   "question": "What does error code E02 mean on the desk?",
+   "gold_doc": "kb-08",
+   "gold_answer": "disconnected motor cable"
+  },
+  {
+   "id": "q13",
+   "question": "How do I reset the desk control box?",
+   "gold_doc": "kb-08",
+   "gold_answer": "hold the down button for 5 seconds"
+  },
+  {
+   "id": "q14",
+   "question": "What is the maximum monitor weight for the monitor arm?",
+   "gold_doc": "kb-09",
+   "gold_answer": "9 kg"
+  },
+  {
+   "id": "q15",
+   "question": "How thick can my desk be for the clamp mount?",
+   "gold_doc": "kb-09",
+   "gold_answer": "10 and 85 mm"
+  },
+  {
+   "id": "q16",
+   "question": "Do you take cryptocurrency?",
+   "gold_doc": "kb-10",
+   "gold_answer": "do not accept cryptocurrency"
+  },
+  {
+   "id": "q17",
+   "question": "How long does business account approval take?",
+   "gold_doc": "kb-11",
+   "gold_answer": "2 business days"
+  },
+  {
+   "id": "q18",
+   "question": "Is phone support available on weekends?",
+   "gold_doc": "kb-12",
+   "gold_answer": "weekdays only"
+  },
+  {
+   "id": "q19",
+   "question": "My desk arrived damaged, what do I do?",
+   "gold_doc": "kb-13",
+   "gold_answer": "within 7 days"
+  },
+  {
+   "id": "q20",
+   "question": "Do you price match marketplace sellers?",
+   "gold_doc": "kb-14",
+   "gold_answer": "excludes marketplace sellers"
+  },
+  {
+   "id": "q21",
+   "question": "Do gift cards expire?",
+   "gold_doc": "kb-15",
+   "gold_answer": "never expire"
+  },
+  {
+   "id": "q22",
+   "question": "How much cable slack should I leave on a standing desk?",
+   "gold_doc": "kb-16",
+   "gold_answer": "60 cm"
+  },
+  {
+   "id": "q23",
+   "question": "Which way do I turn the tilt tension knob to make the chair firmer?",
+   "gold_doc": "kb-17",
+   "gold_answer": "clockwise"
+  },
+  {
+   "id": "q24",
+   "question": "How long does account deletion take?",
+   "gold_doc": "kb-18",
+   "gold_answer": "30 days"
+  },
+  {
+   "id": "q25",
+   "question": "When is my card charged for a backorder?",
+   "gold_doc": "kb-20",
+   "gold_answer": "when the item ships"
+  },
+  {
+   "id": "u01",
+   "question": "Do you offer student discounts?",
+   "gold_doc": null,
+   "gold_answer": null
+  },
+  {
+   "id": "u02",
+   "question": "What is the CEO's name?",
+   "gold_doc": null,
+   "gold_answer": null
+  },
+  {
+   "id": "u03",
+   "question": "Can I rent a desk instead of buying?",
+   "gold_doc": null,
+   "gold_answer": null
+  },
+  {
+   "id": "u04",
+   "question": "Does the chair come in leather?",
+   "gold_doc": null,
+   "gold_answer": null
+  },
+  {
+   "id": "u05",
+   "question": "What is the return policy for orders placed in Canada?",
+   "gold_doc": null,
+   "gold_answer": null
+  }
+ ]
+}
