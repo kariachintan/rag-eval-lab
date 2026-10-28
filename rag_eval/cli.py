@@ -10,7 +10,7 @@ from pathlib import Path
 from .answer import ProviderError, answerer_from_env, grounding_check
 from .chunking import STRATEGIES
 from .corpus import DataError, load_corpus, load_questions
-from .evaluate import evaluate_matrix
+from .evaluate import evaluate_matrix, sweep_threshold
 from .report import to_json, to_markdown
 from .retrievers import RETRIEVERS
 
@@ -32,6 +32,8 @@ def main(argv: list[str] | None = None, out=None) -> int:
     common(r)
     r.add_argument("--report", help="write a markdown report")
     r.add_argument("--json", action="store_true")
+    sw = sub.add_parser("sweep", help="sweep the extractive abstention threshold")
+    common(sw)
     a = sub.add_parser("ask", help="ask one question and show retrieval + answer")
     common(a)
     a.add_argument("question")
@@ -72,6 +74,15 @@ def main(argv: list[str] | None = None, out=None) -> int:
         ok, problems = grounding_check(ans, hits)
         print(f"answer: {ans.text}", file=out)
         print(f"source: {ans.source or '-'}  confidence: {ans.confidence}  grounded: {ok}{'' if ok else ' ' + str(problems)}", file=out)
+        return EXIT_OK
+
+    if args.command == "sweep":
+        chunking = (args.chunking or ["sentence-2"])[0]
+        retriever = (args.retriever or ["bm25"])[0]
+        print(f"[{chunking} + {retriever}, k={args.k}, extractive answerer]", file=out)
+        print(f"{'threshold':>9} {'acc':>5} {'false-abstain':>13} {'correct-abstain':>15}", file=out)
+        for t, c in sweep_threshold(docs, questions, chunking, retriever, args.k):
+            print(f"{t:>9} {c.answer_accuracy:>5} {c.false_abstain_rate:>13} {c.correct_abstain_rate:>15}", file=out)
         return EXIT_OK
 
     try:

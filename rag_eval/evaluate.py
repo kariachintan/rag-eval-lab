@@ -101,3 +101,8 @@ def evaluate_matrix(docs, questions, answerer: Answerer | None = None, k: int = 
             out.append(evaluate_config(docs, questions, c, r, answerer, k))
     return out
 
+
+def sweep_threshold(docs, questions, chunking: str = "sentence-2", retriever: str = "bm25", k: int = 5,
+                    thresholds=(0.2, 0.3, 0.4, 0.5, 0.6, 0.7)) -> list[tuple[float, ConfigResult]]:
+    """How the extractive abstention threshold trades false abstains against correct abstains."""
+    return [(t, evaluate_config(docs, questions, chunking, retriever, ExtractiveAnswerer(threshold=t), k)) for t in thresholds]
